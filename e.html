@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Expense Tracker</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="x.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+  <!-- 🌟 HEADER BAR -->
+  <header class="header-bar">
+    <h1>💰 Expense Tracker</h1>
+    <nav>
+      <a href="e.html" class="active">🏠 Dashboard</a>
+      <a href="an.html">📈 Analytics</a>
+    </nav>
+
+    <!-- 🌗 Theme Toggle Button -->
+  <div class="theme-toggle">
+     <button id="theme-btn">🌙</button>
+  </div>
+
+    <span id="live-time"></span>
+  </header>
+
+  <!-- MAIN CONTAINER -->
+  <div class="main-container">
+    <!-- LEFT SECTION -->
+    <div class="left-section">
+      <div class="balance">
+        <h2>Current Balance</h2>
+        <h3 id="balance">₹0.00</h3>
+      </div>
+
+      <div class="inc-exp-container">
+        <div>
+          <h4>Income</h4>
+          <p id="money-plus" class="money plus">+₹0.00</p>
+        </div>
+        <div>
+          <h4>Expense</h4>
+          <p id="money-minus" class="money minus">-₹0.00</p>
+        </div>
+      </div>
+
+      <!-- Summary Cards -->
+      <div class="summary-cards">
+        <div class="summary-card">
+          <h3>Total Income</h3>
+          <p id="total-income">₹0.00</p>
+        </div>
+        <div class="summary-card">
+          <h3>Total Expense</h3>
+          <p id="total-expense">₹0.00</p>
+        </div>
+        <div class="summary-card">
+          <h3>Total Transactions</h3>
+          <p id="total-count">0</p>
+        </div>
+      </div>
+
+      <!-- Filter Buttons -->
+      <div class="filter-buttons">
+        <button id="filter-all" class="filter-btn active">All</button>
+        <button id="filter-income" class="filter-btn">Income</button>
+        <button id="filter-expense" class="filter-btn">Expense</button>
+      </div>
+
+      <!-- History -->
+      <h3>History</h3>
+      <ul id="list"></ul>
+
+      <!-- Add Transaction -->
+      <h3>Add Transaction</h3>
+      <div class="form-control">
+        <input type="text" id="text" placeholder="Enter description...">
+      </div>
+      <div class="form-control">
+        <input type="number" id="amount" placeholder="Enter amount (+/-)">
+      </div>
+      <button class="btn" id="add-btn">Add Transaction</button>
+
+      <!-- Export Buttons -->
+      <div class="export-buttons">
+        <button id="export-csv" class="btn small">Export CSV</button>
+        <button id="export-json" class="btn small">Export JSON</button>
+      </div>
+    </div>
+
+    <!-- RIGHT SECTION -->
+    <div class="right-section">
+      <h2 class="chart-title">Overview</h2>
+      <canvas id="expenseChart"></canvas>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <p>© 2025 Expense Tracker | Designed by Madhan Kumar</p>
+  </footer>
+
+  <div id="toast-container"></div>
+
+  <!-- JS Files -->
+  <script src="pense.js"></script>
+
+  <!-- LIVE CLOCK SCRIPT -->
+  <script>
+    setInterval(() => {
+      document.getElementById("live-time").textContent = new Date().toLocaleTimeString();
+    }, 1000);
+  </script>
+</body>
+</html>

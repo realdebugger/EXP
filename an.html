@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Expense Analytics</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="a.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="header-bar">
+    <h1>📊 Expense Analytics</h1>
+    <nav>
+      <a href="e.html">🏠 Dashboard</a>
+      <a href="an.html" class="active">📈 Analytics</a>
+    </nav>
+
+     <!-- 🌗 Theme Toggle Button -->
+  <div class="theme-toggle">
+     <button id="theme-btn">🌙</button>
+  </div>
+  
+    <span id="live-time"></span>
+  </header>
+
+  <!-- MAIN CONTAINER -->
+  <div class="analytics-container">
+
+    <!-- MONTHLY OVERVIEW -->
+    <section class="analytics-section">
+      <h2 class="chart-title">📅 Monthly Overview</h2>
+      <div class="chart-wrapper">
+        <canvas id="monthlyChart"></canvas>
+      </div>
+    </section>
+
+    <!-- BOTTOM TWO-SECTION -->
+    <section class="analytics-bottom">
+      <div class="goal-section">
+        <h2>🎯 Savings Goal Tracker</h2>
+        <p id="goal-text">Goal: ₹10,000 | Saved: ₹0</p>
+        <div class="goal-bar">
+          <div id="goal-progress"></div>
+        </div>
+      </div>
+
+      <div class="category-section">
+        <h2>💸 Top Spending Categories</h2>
+        <div class="chart-wrapper">
+          <canvas id="categoryChart"></canvas>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <p>© 2025 Expense Tracker | Designed by Madhan Kumar</p>
+  </footer>
+
+  <script src="lytical.js"></script>
+  <script>
+    setInterval(() => {
+      document.getElementById("live-time").textContent = new Date().toLocaleTimeString();
+    }, 1000);
+  </script>
+</body>
+</html>
